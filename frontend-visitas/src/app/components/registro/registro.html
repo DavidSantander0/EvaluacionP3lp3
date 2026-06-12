@@ -1,0 +1,56 @@
+<div style="background-color: #f9f9f9; padding: 20px; border-radius: 8px; border: 1px solid #ddd;">
+  <h2 style="margin-top: 0; color: #2c3e50;">Nuevo Visitante</h2>
+  
+  <form [formGroup]="registroForm" (ngSubmit)="onSubmit()" style="display: flex; flex-direction: column; gap: 15px;">
+    
+    <div style="display: flex; flex-direction: column;">
+      <label for="nombre" style="font-weight: bold; margin-bottom: 5px;">Nombre del Visitante:</label>
+      <input 
+        id="nombre" 
+        formControlName="nombre" 
+        type="text" 
+        placeholder="Ej: Juan Pérez"
+        style="padding: 10px; border: 1px solid #ccc; border-radius: 4px;"
+      />
+      <div 
+        *ngIf="registroForm.get('nombre')?.invalid && registroForm.get('nombre')?.touched"
+        style="color: #e74c3c; font-size: 0.85rem; margin-top: 5px;"
+      >
+        * El campo nombre es requerido.
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column;">
+      <label for="motivo" style="font-weight: bold; margin-bottom: 5px;">Motivo de la Visita:</label>
+      <input 
+        id="motivo" 
+        formControlName="motivo" 
+        type="text" 
+        placeholder="Ej: Consulta general"
+        style="padding: 10px; border: 1px solid #ccc; border-radius: 4px;"
+      />
+      <div 
+        *ngIf="registroForm.get('motivo')?.invalid && registroForm.get('motivo')?.touched"
+        style="color: #e74c3c; font-size: 0.85rem; margin-top: 5px;"
+      >
+        * El campo motivo es requerido.
+      </div>
+    </div>
+
+    <button 
+      type="submit" 
+      [disabled]="registroForm.invalid"
+      style="padding: 10px; background-color: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 10px;"
+      [style.opacity]="registroForm.invalid ? '0.5' : '1'"
+    >
+      Registrar Visita
+    </button>
+  </form>
+
+  <div 
+    *ngIf="mensaje" 
+    style="margin-top: 15px; padding: 10px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 4px;"
+  >
+    {{ mensaje }}
+  </div>
+</div>

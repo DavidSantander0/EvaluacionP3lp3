@@ -1,0 +1,13 @@
+<main style="font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px;">
+  <h1 style="text-align: center; color: #333;">Registro de Visitas - Centro Odontológico</h1>
+  
+  <div style="display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2rem; justify-content: space-between;">
+    <section style="flex: 1; min-width: 300px;">
+      <app-registro (visitaRegistrada)="actualizarLista()"></app-registro>
+    </section>
+    
+    <section style="flex: 1; min-width: 300px;">
+      <app-lista #lista></app-lista>
+    </section>
+  </div>
+</main>
